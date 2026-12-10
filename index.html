@@ -22,14 +22,15 @@ footer{max-width:1100px;margin:24px auto;padding:0 12px;font-size:12px;color:#55
 <div class="bar"><input id="q" placeholder="Search products" aria-label="Search"><span id="chips"></span></div>
 <main id="grid"></main>
 <footer><p><b>Disclosure:</b> Buy buttons open the retailer through affiliate links. We may earn a small commission at no extra cost to you. Orders and payment happen on the retailer's site, not here.</p>
-<p>Prices and delivery estimates were collected from Flipkart on 10 Dec 2026 and can change. Delivery days are the retailer's default estimate for a location-free search; check the exact price and date at the store.</p></footer>
+<p>Prices and delivery estimates were collected from Flipkart, Myntra and Ajio on 10 Dec 2026 and can change. Delivery days (where shown) are the retailer's default estimate with no location set; Myntra and Ajio show the date only after you enter your PIN code. Check the exact price and date at the store.</p></footer>
 <script>
 let P=[],cat='all';const cats={all:'All',electronics:'Electronics',fashion:'Fashion',home:'Home & Kitchen'};
 const g=document.getElementById('grid'),q=document.getElementById('q');
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function draw(){const t=q.value.toLowerCase();const L=P.filter(p=>(cat=='all'||p.cat==cat)&&p.title.toLowerCase().includes(t)).sort((a,b)=>a.price-b.price);
-g.innerHTML=L.map((p,i)=>`<div class="card"><img loading="lazy" src="${p.img}" alt="${esc(p.title)}" referrerpolicy="no-referrer"><h2>${esc(p.title)}</h2><div class="price">\u20B9${p.price}</div><div class="meta"><span class="badge">${p.store}</span> ${i==0?'<span class="badge">Lowest price</span>':''}</div><div class="meta">Delivery in about ${p.days} days (est.)</div><a class="buy" rel="sponsored nofollow noopener" target="_blank" href="${p.url}">Buy at ${p.store}</a></div>`).join('')||'<p>No products found.</p>'}
+g.innerHTML=L.map((p,i)=>`<div class="card"><img loading="lazy" src="${p.img}" alt="${esc(p.title)}" referrerpolicy="no-referrer"><h2>${esc(p.title)}</h2><div class="price">\u20B9${p.price}</div><div class="meta"><span class="badge">${p.store}</span> ${i==0?'<span class="badge">Lowest price</span>':''}</div><div class="meta">${p.days==null?'Delivery date shown at checkout':'Delivery in about '+p.days+' days (est.)'}</div><a class="buy" rel="sponsored nofollow noopener" target="_blank" href="${p.url}">Buy at ${p.store}</a></div>`).join('')||'<p>No products found.</p>'}
 const ch=document.getElementById('chips');
 Object.keys(cats).forEach(k=>{const b=document.createElement('button');b.className='chip'+(k=='all'?' on':'');b.textContent=cats[k];b.onclick=()=>{cat=k;[...ch.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');draw()};ch.appendChild(b)});
 q.oninput=draw;fetch('products.json').then(r=>r.json()).then(d=>{P=d;draw()});
 </script></body></html>
+
