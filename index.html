@@ -31,6 +31,8 @@ function draw(){const t=q.value.toLowerCase();const L=P.filter(p=>(cat=='all'||p
 g.innerHTML=L.map((p,i)=>`<div class="card"><img loading="lazy" src="${p.img}" alt="${esc(p.title)}" referrerpolicy="no-referrer"><h2>${esc(p.title)}</h2><div class="price">\u20B9${p.price}</div><div class="meta"><span class="badge">${p.store}</span> ${i==0?'<span class="badge">Lowest price</span>':''}</div><div class="meta">${p.days==null?'Delivery date shown at checkout':'Delivery in about '+p.days+' days (est.)'}</div><a class="buy" rel="sponsored nofollow noopener" target="_blank" href="${p.url}">Buy at ${p.store}</a></div>`).join('')||'<p>No products found.</p>'}
 const ch=document.getElementById('chips');
 Object.keys(cats).forEach(k=>{const b=document.createElement('button');b.className='chip'+(k=='all'?' on':'');b.textContent=cats[k];b.onclick=()=>{cat=k;[...ch.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');draw()};ch.appendChild(b)});
-q.oninput=draw;fetch('products.json').then(r=>r.json()).then(d=>{P=d;draw()});
+q.oninput=draw;fetch('products.json?t='+Math.floor(Date.now()/60000)).then(r=>r.json()).then(d=>{P=d;draw()});
 </script></body></html>
+
+
 
