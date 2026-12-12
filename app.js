@@ -17,8 +17,8 @@
 
   const PRICE_BUCKETS = [
     { id: 'under_500', label: 'Under ₹500', test: p => p < 500 },
-    { id: '500_1500', label: '₹500–₹1,500', test: p => p >= 500 && p <= 1500 },
-    { id: 'over_1500', label: '₹1,500+', test: p => p > 1500 }
+    { id: '500_1500', label: '₹500–₹1,500', test: p => p >= 500 && p < 1500 },
+    { id: 'over_1500', label: '₹1,500+', test: p => p >= 1500 }
   ];
 
   const CAT_LABELS = {
