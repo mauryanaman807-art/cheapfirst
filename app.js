@@ -464,7 +464,7 @@
     };
 
     els.categoryHub.classList.add('visible');
-    els.categoryHub.innerHTML = ['electronics', 'fashion', 'home'].map(cat => {
+    const tiles = ['electronics', 'fashion', 'home'].map(cat => {
       const items = state.products.filter(p => p.cat === cat);
       const min = items.length ? Math.min(...items.map(p => p.price)) : null;
       const active = state.cat === cat ? 'true' : 'false';
@@ -472,9 +472,17 @@
         <span class="cat-tile-icon" aria-hidden="true">${icons[cat]}</span>
         <span class="cat-tile-name">${CAT_LABELS[cat]}</span>
         <span class="cat-tile-meta">${items.length} items</span>
-        <span class="cat-tile-min">${min !== null ? `From ${formatINR(min)}` : '—'}</span>
+        <span class="cat-tile-min">${min !== null ? `From ${formatINR(min)}` : '\u2014'}</span>
       </button>`;
     }).join('');
+    const pageLinks = ['electronics', 'fashion', 'home'].map(cat => `
+      <a class="cat-tile" href="/cheapfirst/${cat}/" style="text-decoration:none;color:inherit" aria-label="Open the full ${CAT_LABELS[cat]} page, every item cheapest first">
+        <span class="cat-tile-icon" aria-hidden="true">${icons[cat]}</span>
+        <span class="cat-tile-name">${CAT_LABELS[cat]} page</span>
+        <span class="cat-tile-meta">Every item, cheapest first</span>
+        <span class="cat-tile-min">Open &rarr;</span>
+      </a>`).join('');
+    els.categoryHub.innerHTML = tiles + pageLinks;
   }
 
   function renderGrid() {
