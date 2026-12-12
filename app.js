@@ -271,6 +271,7 @@
         }));
 
       state.loading = false;
+      if (els.searchInput) els.searchInput.placeholder = `Search ${state.products.length} Indian store finds...`;
       renderAll();
     } catch (err) {
       state.loading = false;
