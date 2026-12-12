@@ -249,9 +249,9 @@
       const res = await fetch('./products.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-      // Prices were collected on 10 Dec 2026. The file's Last-Modified is only the deploy time,
+      // Prices were collected on 12 Dec 2026. The file's Last-Modified is only the deploy time,
       // so it must not be shown as the date the prices were checked.
-      state.checkedDate = '10 Dec 2026';
+      state.checkedDate = '12 Dec 2026';
 
       const data = await res.json();
       if (!Array.isArray(data)) throw new Error('Invalid products.json format');
