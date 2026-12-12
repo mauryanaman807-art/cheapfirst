@@ -289,7 +289,8 @@
      Filtering & Sorting
   ========================================================= */
   function computeFiltered() {
-    const q = state.query.trim().toLowerCase();
+    const normSearch = (v) => v.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const q = normSearch(state.query);
     const bucketObj = PRICE_BUCKETS.find(b => b.id === state.priceBucket) || null;
 
     let list = state.products.filter(item => {
@@ -299,7 +300,7 @@
       if (bucketObj && !bucketObj.test(item.price)) return false;
       if (state.fastOnly && (item.days === null || item.days > 3)) return false;
       if (q) {
-        const hay = `${item.title} ${item.store} ${item.cat}`.toLowerCase();
+        const hay = normSearch(`${item.title} ${item.store} ${item.cat}`);
         if (!hay.includes(q)) return false;
       }
       return true;
