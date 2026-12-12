@@ -40,6 +40,7 @@
     sortIndex: 0,
     saved: new Set(),
     checkedDate: '',
+    checkedISO: '',
     activeDetailIndex: -1,
     loading: true
   };
@@ -252,6 +253,7 @@
       // Prices were collected on 12 Dec 2026. The file's Last-Modified is only the deploy time,
       // so it must not be shown as the date the prices were checked.
       state.checkedDate = '12 Dec 2026';
+      state.checkedISO = '2026-12-12';
 
       const data = await res.json();
       if (!Array.isArray(data)) throw new Error('Invalid products.json format');
@@ -266,6 +268,7 @@
           img: item.img,
           cat: item.cat,
           days: item.days === null || item.days === undefined ? null : Number(item.days),
+          checked: typeof item.checked === 'string' ? item.checked : null,
           url: item.url,
           store: item.store
         }));
@@ -288,6 +291,10 @@
   /* =========================================================
      Filtering & Sorting
   ========================================================= */
+  function isFresh(item) {
+    return !item.checked || item.checked === state.checkedISO;
+  }
+
   function computeFiltered() {
     const normSearch = (v) => v.toLowerCase().replace(/[^a-z0-9]/g, '');
     const q = normSearch(state.query);
@@ -308,6 +315,9 @@
 
     const mode = SORT_MODES[state.sortIndex].id;
     list.sort((a, b) => {
+      const fa = isFresh(a) ? 0 : 1;
+      const fb = isFresh(b) ? 0 : 1;
+      if (fa !== fb) return fa - fb;
       if (mode === 'price_asc') return a.price - b.price || a.title.localeCompare(b.title);
       if (mode === 'price_desc') return b.price - a.price || a.title.localeCompare(b.title);
       if (mode === 'days_asc') {
@@ -374,9 +384,9 @@
       return;
     }
 
-    const pool = state.cat === 'all'
+    const pool = (state.cat === 'all'
       ? state.products
-      : state.products.filter(p => p.cat === state.cat);
+      : state.products.filter(p => p.cat === state.cat)).filter(isFresh);
 
     if (pool.length === 0) {
       els.heroSection.style.display = 'none';
@@ -535,6 +545,7 @@
             <div class="card-meta">
               <span class="store-tag"><span class="chip-dot" style="background:${storeColor}"></span>${escapeHTML(item.store)}</span>
               <span class="days-tag">${escapeHTML(formatDaysShort(item.days))}</span>
+              ${isFresh(item) ? '' : `<span class="days-tag" title="Last price check">Checked ${escapeHTML(item.checked || '')}</span>`}
             </div>
             <a class="card-buy" href="${escapeHTML(item.url)}" target="_blank" rel="sponsored nofollow noopener">
               <span>Buy</span>
