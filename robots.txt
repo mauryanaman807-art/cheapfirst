@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mauryanaman807-art.github.io/cheapfirst/sitemap.xml
