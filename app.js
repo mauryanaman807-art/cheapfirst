@@ -292,7 +292,7 @@
      Filtering & Sorting
   ========================================================= */
   function isFresh(item) {
-    return !item.checked || item.checked === state.checkedISO;
+    return !item.checked || item.checked >= state.checkedISO;
   }
 
   function computeFiltered() {
