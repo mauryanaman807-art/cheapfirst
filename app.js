@@ -40,6 +40,7 @@
     sortIndex: 0,
     saved: new Set(),
     checkedDate: '',
+    checkedLabel: '',
     checkedISO: '',
     activeDetailIndex: -1,
     loading: true
@@ -273,6 +274,8 @@
           store: item.store
         }));
 
+      const _dates = state.products.map(p => p.checked).filter(Boolean).sort();
+      if (_dates.length) state.checkedLabel = rangeLabel(_dates[0], _dates[_dates.length - 1]);
       state.loading = false;
       if (els.searchInput) els.searchInput.placeholder = `Search ${state.products.length} Indian store finds...`;
       renderAll();
@@ -291,6 +294,22 @@
   /* =========================================================
      Filtering & Sorting
   ========================================================= */
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function formatChecked(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '';
+    const [y, m, d] = iso.split('-').map(Number);
+    return `${d} ${MONTHS[m - 1]} ${y}`;
+  }
+  function rangeLabel(minIso, maxIso) {
+    if (!minIso || !maxIso) return '';
+    if (minIso === maxIso) return formatChecked(minIso);
+    const [y1, m1, d1] = minIso.split('-').map(Number);
+    const [y2, m2, d2] = maxIso.split('-').map(Number);
+    if (y1 === y2 && m1 === m2) return `${d1}-${d2} ${MONTHS[m1 - 1]} ${y1}`;
+    if (y1 === y2) return `${d1} ${MONTHS[m1 - 1]} - ${d2} ${MONTHS[m2 - 1]} ${y2}`;
+    return `${formatChecked(minIso)} - ${formatChecked(maxIso)}`;
+  }
+
   function isFresh(item) {
     return !item.checked || item.checked >= state.checkedISO;
   }
@@ -455,7 +474,7 @@
       fastest !== null ? `Fastest delivery: <strong>${fastest} ${fastest === 1 ? 'day' : 'days'}</strong>` : null,
       `Stores: <strong>${stores.join(' · ')}</strong>`,
       `Sorted <strong>cheapest-first</strong> by default`,
-      `Checked <strong>${escapeHTML(state.checkedDate)}</strong>`
+      `Checked <strong>${escapeHTML(state.checkedLabel || state.checkedDate)}</strong>`
     ].filter(Boolean);
 
     const groupHTML = `<div class="ticker-group">${facts.map(f => `<span class="ticker-item"><span class="ticker-sep" aria-hidden="true"></span><span>${f}</span></span>`).join('')}</div>`;
@@ -659,7 +678,7 @@
         </div>
         <div class="fact-box">
           <span class="fact-label">Price Checked</span>
-          <span class="fact-value">${escapeHTML(state.checkedDate)}</span>
+          <span class="fact-value">${escapeHTML(formatChecked(item.checked) || state.checkedDate)}</span>
         </div>
       </div>
       <div class="sheet-cta-row">
