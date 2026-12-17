@@ -1255,6 +1255,18 @@
       animation: none !important;
     }
   }
+  .card-media.img-failed::after {
+    content: attr(data-ph);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 800;
+    color: rgba(243, 246, 252, 0.34);
+    background: linear-gradient(135deg, rgba(0, 245, 160, 0.10) 0%, rgba(0, 217, 245, 0.06) 100%);
+  }
 </style>
 </head>
 <body>
@@ -1392,7 +1404,7 @@
     <div class="sheet-body" id="sheetBody"></div>
   </section>
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
 
