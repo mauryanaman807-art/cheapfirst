@@ -549,8 +549,8 @@
       return `
         <article class="card" data-idx="${idx}" tabindex="0" role="button" aria-label="${escapeHTML(item.title)}, ${formatINR(item.price)} on ${escapeHTML(item.store)}">
           <div class="card-store-bar" style="background:${storeColor}"></div>
-          <div class="card-media">
-            <img class="card-img" src="${escapeHTML(item.img)}" alt="${escapeHTML(item.title)}" loading="lazy" decoding="async">
+          <div class="card-media" data-ph="${escapeHTML((item.title || '?').trim().charAt(0).toUpperCase())}">
+            <img class="card-img" src="${escapeHTML(item.img)}" alt="${escapeHTML(item.title)}" loading="${idx < 4 ? 'eager' : 'lazy'}" fetchpriority="${idx < 2 ? 'high' : 'auto'}" decoding="async" onerror="this.style.display='none';this.parentElement.classList.add('img-failed');">
             <div class="card-blur-veil" aria-hidden="true"></div>
             <button class="fav-btn" type="button" data-fav="${escapeHTML(item.key)}" aria-pressed="${isSaved ? 'true' : 'false'}" aria-label="${isSaved ? 'Remove from favourites' : 'Save to favourites'}">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
