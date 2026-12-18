@@ -533,8 +533,20 @@
     will-change: transform;
   }
 
-  .ticker-wrap:hover .ticker-track {
-    animation-play-state: paused;
+  @media (hover: hover) {
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (max-width: 430px) {
+    .ticker-wrap {
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 44px, #000 calc(100% - 44px), transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 44px, #000 calc(100% - 44px), transparent 100%);
+    }
+    .ticker-track { animation-duration: 34s; }
+    .ticker-group { gap: 14px; padding-right: 14px; }
+    .ticker-item { font-size: 11px; }
   }
 
   @keyframes tickerScroll {
@@ -1254,6 +1266,10 @@
     .ticker-track {
       animation: none !important;
     }
+    .ticker-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
   }
   .card-media.img-failed::after {
     content: attr(data-ph);
@@ -1404,7 +1420,7 @@
     <div class="sheet-body" id="sheetBody"></div>
   </section>
 
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
 

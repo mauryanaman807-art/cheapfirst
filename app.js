@@ -314,9 +314,52 @@
     return !item.checked || item.checked >= state.checkedISO;
   }
 
+  const SEARCH_SYN = {
+    earbud: ['earbud', 'earbuds', 'bud', 'buds', 'pod', 'pods', 'tws', 'earphone', 'earphones', 'headphone', 'headphones', 'headset'],
+    earphone: ['earphone', 'earphones', 'earbud', 'earbuds', 'buds', 'headphone', 'headphones', 'neckband'],
+    headphone: ['headphone', 'headphones', 'earbud', 'earbuds', 'buds', 'neckband', 'headset'],
+    neckband: ['neckband', 'earphone', 'earphones', 'earbud', 'earbuds'],
+    tshirt: ['tshirt', 'tshirts', 'tee', 'tees', 'shirt', 'shirts'],
+    tee: ['tee', 'tees', 'tshirt', 'shirt'],
+    shoe: ['shoe', 'shoes', 'sneaker', 'sneakers', 'footwear', 'derby', 'derbys'],
+    bottle: ['bottle', 'bottles', 'flask', 'sipper', 'tumbler'],
+    sipper: ['sipper', 'bottle', 'flask'],
+    cable: ['cable', 'cables', 'cord', 'charger', 'charging'],
+    speaker: ['speaker', 'speakers', 'soundbar', 'audio'],
+    soundbar: ['soundbar', 'speaker', 'speakers', 'audio'],
+    earring: ['earring', 'earrings', 'hoop', 'hoops', 'stud', 'studs', 'bali'],
+    container: ['container', 'containers', 'storage', 'organizer', 'box'],
+    trolley: ['trolley', 'rack', 'organizer', 'stand']
+  };
+
+  function searchStem(t) {
+    if (t.length > 4 && t.endsWith('es')) return t.slice(0, -2);
+    if (t.length > 3 && t.endsWith('s')) return t.slice(0, -1);
+    return t;
+  }
+
+  function searchVariants(tok) {
+    const set = new Set([tok, searchStem(tok)]);
+    const base = searchStem(tok);
+    for (const k of Object.keys(SEARCH_SYN)) {
+      if (k === tok || k === base || SEARCH_SYN[k].includes(tok) || SEARCH_SYN[k].includes(base)) {
+        SEARCH_SYN[k].forEach(x => set.add(x));
+        set.add(k);
+      }
+    }
+    return [...set].filter(v => v.length > 1);
+  }
+
+  function searchWordHit(word, v) {
+    if (word === v) return true;
+    if (word.startsWith(v)) return true;
+    if (v.length >= 4 && word.endsWith(v)) return true;
+    return false;
+  }
+
   function computeFiltered() {
-    const normSearch = (v) => v.toLowerCase().replace(/[^a-z0-9]/g, '');
-    const q = normSearch(state.query);
+    const normSearch = (v) => v.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const qTokens = normSearch(state.query).split(' ').filter(t => t.length > 1);
     const bucketObj = PRICE_BUCKETS.find(b => b.id === state.priceBucket) || null;
 
     let list = state.products.filter(item => {
@@ -325,9 +368,13 @@
       if (state.store && item.store !== state.store) return false;
       if (bucketObj && !bucketObj.test(item.price)) return false;
       if (state.fastOnly && (item.days === null || item.days > 3)) return false;
-      if (q) {
-        const hay = normSearch(`${item.title} ${item.store} ${item.cat}`);
-        if (!hay.includes(q)) return false;
+      if (qTokens.length) {
+        const words = normSearch(`${item.title} ${item.store} ${item.cat}`).split(' ').filter(Boolean);
+        const ok = qTokens.every(t => {
+          const vs = searchVariants(t);
+          return words.some(w => vs.some(v => searchWordHit(w, v)));
+        });
+        if (!ok) return false;
       }
       return true;
     });
