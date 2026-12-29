@@ -101,6 +101,10 @@
     return n === 1 ? '1 day delivery' : `${n} days delivery`;
   }
 
+  function entryPrice(item) {
+    return item.price * (item.moq || 1);
+  }
+
   function formatDaysShort(days) {
     if (days === null || days === undefined || Number.isNaN(Number(days))) {
       return 'Varies';
@@ -271,7 +275,8 @@
           days: item.days === null || item.days === undefined ? null : Number(item.days),
           checked: typeof item.checked === 'string' ? item.checked : null,
           url: item.url,
-          store: item.store
+          store: item.store,
+          moq: Number(item.moq) >= 2 ? Math.round(Number(item.moq)) : null
         }));
 
       const _dates = state.products.map(p => p.checked).filter(Boolean).sort();
@@ -384,7 +389,7 @@
       const fa = isFresh(a) ? 0 : 1;
       const fb = isFresh(b) ? 0 : 1;
       if (fa !== fb) return fa - fb;
-      if (mode === 'price_asc') return a.price - b.price || a.title.localeCompare(b.title);
+      if (mode === 'price_asc') return entryPrice(a) - entryPrice(b) || a.price - b.price || a.title.localeCompare(b.title);
       if (mode === 'price_desc') return b.price - a.price || a.title.localeCompare(b.title);
       if (mode === 'days_asc') {
         const da = a.days === null ? 9999 : a.days;
@@ -459,7 +464,7 @@
       return;
     }
 
-    const cheapest = pool.reduce((min, cur) => (cur.price < min.price ? cur : min), pool[0]);
+    const cheapest = pool.reduce((min, cur) => (entryPrice(cur) < entryPrice(min) ? cur : min), pool[0]);
     const kicker = state.cat === 'all' ? 'Cheapest Right Now' : `Cheapest in ${CAT_LABELS[state.cat]}`;
     const storeColor = STORE_COLORS[cheapest.store] || '#00F5A0';
 
@@ -476,6 +481,7 @@
             <span class="hero-kicker">${escapeHTML(kicker)}</span>
             <h1 class="hero-title">${escapeHTML(cheapest.title)}</h1>
             <div class="hero-price">${formatINR(cheapest.price)}</div>
+            ${cheapest.moq ? `<div class="hero-moq">min ${cheapest.moq} units · ${formatINR(cheapest.price * cheapest.moq)} for ${cheapest.moq}</div>` : ''}
             <div class="hero-pills">
               <span class="pill"><span class="chip-dot" style="background:${storeColor}"></span>${escapeHTML(cheapest.store)}</span>
               <span class="pill muted">${escapeHTML(formatDaysShort(cheapest.days))}</span>
@@ -510,7 +516,7 @@
     }
     els.tickerWrap.style.display = 'block';
 
-    const minPrice = Math.min(...state.products.map(p => p.price));
+    const minPrice = Math.min(...state.products.map(p => entryPrice(p)));
     const validDays = state.products.map(p => p.days).filter(d => d !== null);
     const fastest = validDays.length ? Math.min(...validDays) : null;
     const stores = [...new Set(state.products.map(p => p.store))];
@@ -594,7 +600,7 @@
       const isSaved = state.saved.has(item.key);
       const storeColor = STORE_COLORS[item.store] || '#00F5A0';
       return `
-        <article class="card" data-idx="${idx}" tabindex="0" role="button" aria-label="${escapeHTML(item.title)}, ${formatINR(item.price)} on ${escapeHTML(item.store)}">
+        <article class="card" data-idx="${idx}" tabindex="0" role="button" aria-label="${escapeHTML(item.title)}, ${formatINR(item.price)}${item.moq ? ` minimum ${item.moq} units` : ''} on ${escapeHTML(item.store)}">
           <div class="card-store-bar" style="background:${storeColor}"></div>
           <div class="card-media" data-ph="${escapeHTML((item.title || '?').trim().charAt(0).toUpperCase())}">
             <img class="card-img" src="${escapeHTML(item.img)}" alt="${escapeHTML(item.title)}" loading="${idx < 4 ? 'eager' : 'lazy'}" fetchpriority="${idx < 2 ? 'high' : 'auto'}" decoding="async" onerror="this.style.display='none';this.parentElement.classList.add('img-failed');">
@@ -608,6 +614,7 @@
           <div class="card-body">
             <h2 class="card-title">${escapeHTML(item.title)}</h2>
             <div class="card-price">${formatINR(item.price)}</div>
+            ${item.moq ? `<div class="card-moq">min ${item.moq} units · ${formatINR(item.price * item.moq)} total</div>` : ''}
             <div class="card-meta">
               <span class="store-tag"><span class="chip-dot" style="background:${storeColor}"></span>${escapeHTML(item.store)}</span>
               <span class="days-tag">${escapeHTML(formatDaysShort(item.days))}</span>
