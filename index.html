@@ -816,6 +816,46 @@
     color: #FFC371;
   }
 
+  /* Sponsored units (Meesho picks) */
+  .ad-leader { margin: 10px 14px 2px; }
+  .ad-card {
+    display: flex; align-items: center; gap: 12px; position: relative;
+    text-decoration: none; color: inherit;
+    background: var(--bg-card); border: 1px solid var(--border-subtle);
+    border-radius: 14px; padding: 10px 12px;
+    transition: border-color .2s var(--ease-out), background .2s var(--ease-out);
+  }
+  .ad-card:hover { border-color: var(--border-strong); background: var(--bg-card-hi); }
+  .ad-card-leader { min-height: 92px; }
+  .ad-badge {
+    position: absolute; top: 6px; right: 8px;
+    font-size: 9px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--text-muted); background: rgba(243,246,252,.06);
+    border: 1px solid var(--border-subtle); padding: 2px 6px; border-radius: 999px;
+  }
+  .ad-thumb { flex: 0 0 76px; width: 76px; height: 76px; border-radius: 10px; overflow: hidden; background: #0d1119; }
+  .ad-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ad-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto; }
+  .ad-title { font-size: 12.5px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ad-prices { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .ad-price { font-size: 15px; font-weight: 800; color: #00F5A0; }
+  .ad-mrp { font-size: 11px; color: var(--text-muted); text-decoration: line-through; }
+  .ad-off { font-size: 10px; font-weight: 700; color: #FFC371; }
+  .ad-meta { font-size: 10px; color: var(--text-muted); }
+  .ad-cta { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: #080A0F; background: var(--price-grad); padding: 7px 11px; border-radius: 999px; }
+  .ad-infeed { grid-column: 1 / -1; }
+  .ad-infeed .ad-card { min-height: 88px; }
+  .ad-rail { display: none; }
+  .ad-card-rail { flex-direction: column; align-items: stretch; gap: 8px; padding: 12px; }
+  .ad-rail-img { display: block; width: 100%; height: 140px; border-radius: 10px; overflow: hidden; background: #0d1119; }
+  .ad-rail-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ad-title-rail { font-size: 13px; }
+  .ad-cta-block { justify-content: center; width: 100%; padding: 9px 12px; font-size: 12px; }
+  .ad-fade { opacity: .35; transition: opacity .25s var(--ease-out); }
+  @media (min-width: 1220px) {
+    .ad-rail { display: block; position: fixed; top: 96px; left: calc(50% + 296px); width: 300px; z-index: 6; }
+  }
+
   .card-meta {
     display: flex;
     align-items: center;
@@ -1357,6 +1397,11 @@
       </div>
     </header>
 
+    <section class="ad-leader" id="adLeaderboard" aria-label="Sponsored"></section>
+    <div class="ad-rail" id="adRail" aria-label="Sponsored">
+      <div id="adRailInner"></div>
+    </div>
+
     <div class="alert-banner" id="errorBanner" role="alert">
       <span id="errorText">Could not load products.json.</span>
       <button class="alert-btn" id="retryBtn" type="button">Retry</button>
@@ -1449,6 +1494,7 @@
   </section>
 
 <script src="app.js?v=12"></script>
+<script src="ads.js?v=1" defer></script>
 </body>
 </html>
 
