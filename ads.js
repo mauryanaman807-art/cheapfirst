@@ -33,14 +33,14 @@
   },
   {
     "t": "Dettol Antiseptic Liquid 250ml",
-    "p": 137,
+    "p": 138,
     "m": 159,
     "img": "https://images.meesho.com/images/products/557322973/nj2hm_512.avif?width=400",
     "u": "https://www.meesho.com/dettol-germ-defence-antiseptic-liquid-250ml/p/97td5p"
   },
   {
     "t": "Sizzling Chunky Women Necklaces & Chains",
-    "p": 113,
+    "p": 108,
     "m": null,
     "img": "https://images.meesho.com/images/products/456884037/wueg7_512.avif?width=400",
     "u": "https://www.meesho.com/gold-heart-shap-necklace-chain-fancy-micro-gold-plated-pendent-set-for-girls-and-women-premium-stainless-steel-heart-with-bow-pendant-necklace-for-girls-gold-plated-plated-alloy-stainless-steel-choker-pack-of-1/p/7k0lz9"
@@ -82,7 +82,7 @@
   },
   {
     "t": "Ponds Face Wash 100G",
-    "p": 158,
+    "p": 189,
     "m": 252,
     "img": "https://images.meesho.com/images/products/468339856/4n1q5_512.avif?width=400",
     "u": "https://www.meesho.com/ponds-bright-beauty-spot-less-facewash-100-g/p/7qu5cg"
