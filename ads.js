@@ -19,7 +19,7 @@
   },
   {
     "t": "Body Lotions",
-    "p": 266,
+    "p": 262,
     "m": 480,
     "img": "https://images.meesho.com/images/products/218243929/yahym_512.avif?width=400",
     "u": "https://www.meesho.com/600ml-cocoa-butter-body-care-lotion-300ml-2-pack-of-2-non-sticky-fast-observing-lotion-for-dry-all-skin-type/p/3lxq3d"
@@ -33,7 +33,7 @@
   },
   {
     "t": "Dettol Antiseptic Liquid 250ml",
-    "p": 138,
+    "p": 148,
     "m": 159,
     "img": "https://images.meesho.com/images/products/557322973/nj2hm_512.avif?width=400",
     "u": "https://www.meesho.com/dettol-germ-defence-antiseptic-liquid-250ml/p/97td5p"
@@ -74,15 +74,8 @@
     "u": "https://www.meesho.com/hoodler-men-henley-neck-t-shirt-cotton-blend-waffel-knit/p/es58qg"
   },
   {
-    "t": "Premium Unique Lipsticks",
-    "p": 89,
-    "m": null,
-    "img": "https://images.meesho.com/images/products/473187188/o8clv_512.avif?width=400",
-    "u": "https://www.meesho.com/pack-of-3aloe-vera-moisturizing-lipstick-long-lasting-notorious-lip-balm/p/7tq1kk"
-  },
-  {
     "t": "Ponds Face Wash 100G",
-    "p": 189,
+    "p": 168,
     "m": 252,
     "img": "https://images.meesho.com/images/products/468339856/4n1q5_512.avif?width=400",
     "u": "https://www.meesho.com/ponds-bright-beauty-spot-less-facewash-100-g/p/7qu5cg"
